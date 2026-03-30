@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica10_Genesis.MainPage"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <StackLayout Padding="{StaticResource StandardPadding}"
+        Spacing="{StaticResource StandardSpacing}">
+
+            <!-- Header -->
+            <Label Text=" Estilos y Temas"
+                   Style="{StaticResource TitleStyle}"
+                   HorizontalOptions="Center"/>
+            <Label Text="Demostración de ResourceDictionary"
+                   Style="{StaticResource CaptionStyle}"
+                   HorizontalOptions="Center"/>
+            <!-- Card 1: Información del tema -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text=" Información del Tema"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Label x:Name="ThemeLabel"
+                           Text="Tema actual: Light"
+                           Style="{StaticResource BaseLabelStyle}"/>
+                    <Button Text="Detectar Tema del Sistema"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Clicked="OnDetectThemeClicked"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 2: Ejemplo de colores -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text=" Paleta de Colores"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Grid ColumnDefinitions="*,*,*"
+                            ColumnSpacing="10"
+                            RowSpacing="10">
+
+                        <!-- Primary Color -->
+                        <Frame Grid.Column="0"
+                               BackgroundColor="{StaticResource Primary}"
+                               HeightRequest="60"
+                               Padding="0">
+                            <Label Text="Primary"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <!-- Secondary Color -->
+                        <Frame Grid.Column="1"
+                               BackgroundColor="{StaticResource Secondary}"
+                               HeightRequest="60"
+                               Padding="0">
+                            <Label Text="Secondary"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        <!-- Surface Color -->
+                        <Frame Grid.Column="2"
+                               BackgroundColor="{StaticResource Surface}"
+                               HeightRequest="60"
+                               Padding="0">
+                            <Label Text="Surface"
+                                   TextColor="{StaticResource TextPrimary}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 3: Ejemplo de tipografía -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="15">
+                    <Label Text=" Escalas Tipográficas"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Label Text="Título - 24pt Bold"
+                           Style="{StaticResource TitleStyle}"/>
+                    <Label Text="Subtítulo - 18pt Bold Primary"
+                           Style="{StaticResource SubtitleStyle}"/>
+
+
+                    <Label Text="Body - 14pt Normal"
+                           Style="{StaticResource BaseLabelStyle}"/>
+                    <Label Text="Caption - 12pt Secondary"
+                           Style="{StaticResource CaptionStyle}"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Card 4: Ejemplo de botones -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text=" Estilos de Botones"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Button Text="Botón Primario"
+                            Style="{StaticResource PrimaryButtonStyle}"/>
+                    <Button Text="Botón Secundario"
+                            Style="{StaticResource SecondaryButtonStyle}"/>
+                </StackLayout>
+            </Frame>
+            <!-- Card 5: Ejemplo de formulario -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout Spacing="10">
+                    <Label Text=" Formulario de Ejemplo"
+                           Style="{StaticResource SubtitleStyle}"/>
+                    <Label Text="Nombre"
+                           Style="{StaticResource BaseLabelStyle}"/>
+                    <Entry Placeholder="Ingresa tu nombre"
+                           Style="{StaticResource StandardEntryStyle}"/>
+                    <Label Text="Email"
+                           Style="{StaticResource BaseLabelStyle}"/>
+                    <Entry Placeholder="correo@ejemplo.com"
+                           Keyboard="Email"
+                           Style="{StaticResource StandardEntryStyle}"/>
+                    <Button Text="Enviar"
+                            Style="{StaticResource PrimaryButtonStyle}"/>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
+

@@ -1,0 +1,150 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica10_Genesis.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Colores para tema CLARO -->
+            <Color x:Key="PrimaryLight">#2196F3</Color>
+            <Color x:Key="SecondaryLight">#03DAC6</Color>
+            <Color x:Key="BackgroundLight">#FFFFFF</Color>
+            <Color x:Key="SurfaceLight">#F5F5F5</Color>
+            <Color x:Key="TextLight">#000000</Color>
+            <Color x:Key="TextSecondaryLight">#666666</Color>
+
+            <!-- Colores para tema OSCURO -->
+            <Color x:Key="PrimaryDark">#BB86FC</Color>
+            <Color x:Key="SecondaryDark">#03DAC6</Color>
+            <Color x:Key="BackgroundDark">#121212</Color>
+            <Color x:Key="SurfaceDark">#1E1E1E</Color>
+            <Color x:Key="TextDark">#FFFFFF</Color>
+            <Color x:Key="TextSecondaryDark">#B3B3B3</Color>
+
+
+            <!-- Colores adaptativos (cambian según tema del sistema) -->
+            <Color x:Key="Primary">{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}</Color>
+            <Color x:Key="Secondary">{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}</Color>
+            <Color x:Key="Background">{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}</Color>
+            <Color x:Key="Surface">{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}</Color>
+            <Color x:Key="TextPrimary">{AppThemeBinding Light={S4taticResource TextLight}, Dark={StaticResource TextDark}}</Color>
+            <Color x:Key="TextSecondary">{AppThemeBinding Light={StaticResource TextSecondaryLight}, Dark={StaticResource TextSecondaryDark}}</Color>
+                
+            <!-- Valores numéricos -->
+            <x:Double x:Key="TitleFontSize">24</x:Double>
+            <x:Double x:Key="SubtitleFontSize">18</x:Double>
+            <x:Double x:Key="BodyFontSize">14</x:Double>
+            <x:Double x:Key="CaptionFontSize">12</x:Double>
+            <x:Double x:Key="CornerRadius">10</x:Double>
+            <x:Double x:Key="StandardPadding">15</x:Double>
+            <x:Double x:Key="StandardSpacing">10</x:Double>
+
+                      <!-- 2 -->
+            <!-- Estilo base para Labels -->
+            <Style x:Key="BaseLabelStyle"
+                    TargetType="Label">
+                <Setter Property="FontSize"
+                        Value="{StaticResource BodyFontSize}"/>
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextPrimary}"/>
+            </Style>
+            <!-- Estilo para títulos -->
+            <Style x:Key="TitleStyle"
+                    TargetType="Label"
+                    BasedOn="{StaticResource BaseLabelStyle}">
+                <Setter Property="FontSize"
+                        Value="{StaticResource TitleFontSize}"/>
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+                <Setter Property="Margin"
+                        Value="0,0,0,10"/>
+            </Style>
+
+            <!-- Estilo para subtítulos -->
+            <Style x:Key="SubtitleStyle"
+                    TargetType="Label"
+                    BasedOn="{StaticResource BaseLabelStyle}">
+                <Setter Property="FontSize"
+                        Value="{StaticResource SubtitleFontSize}"/>
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+                <Setter Property="TextColor"
+                        Value="{StaticResource Primary}"/>
+            </Style>
+            <!-- Estilo para texto secundario -->
+            <Style x:Key="CaptionStyle"
+                    TargetType="Label"
+                    BasedOn="{StaticResource BaseLabelStyle}">
+                <Setter Property="FontSize"
+                        Value="{StaticResource CaptionFontSize}"/>
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextSecondary}"/>
+            </Style>
+
+            <!-- Estilo para botones primarios -->
+            <Style x:Key="PrimaryButtonStyle"
+                    TargetType="Button">
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource Primary}"/>
+                <Setter Property="TextColor"
+                        Value="White"/>
+                <Setter Property="FontSize"
+                        Value="{StaticResource SubtitleFontSize}"/>
+                <Setter Property="FontAttributes"
+                        Value="Bold"/>
+                <Setter Property="CornerRadius"
+                        Value="{StaticResource CornerRadius}"/>
+                <Setter Property="HeightRequest"
+                        Value="50"/>
+                <Setter Property="Margin"
+                        Value="0,5"/>
+            </Style>
+
+            <!-- Estilo para botones secundarios -->
+            <Style x:Key="SecondaryButtonStyle"
+                    TargetType="Button">
+                <Setter Property="BackgroundColor"
+                        Value="Transparent"/>
+                <Setter Property="TextColor"
+                        Value="{StaticResource Primary}"/>
+                <Setter Property="FontSize"
+                        Value="{StaticResource SubtitleFontSize}"/>
+                <Setter Property="BorderColor"
+                        Value="{StaticResource Primary}"/>
+                <Setter Property="BorderWidth"
+                        Value="2"/>
+                <Setter Property="CornerRadius"
+                        Value="{StaticResource CornerRadius}"/>
+                <Setter Property="HeightRequest"
+                        Value="50"/>
+            </Style>
+
+            <!-- Estilo para Entry -->
+            <Style x:Key="StandardEntryStyle"
+                    TargetType="Entry">
+                <Setter Property="TextColor"
+                        Value="{StaticResource TextPrimary}"/>
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource Surface}"/>
+                <Setter Property="FontSize"
+                        Value="{StaticResource BodyFontSize}"/>
+                <Setter Property="Margin"
+                        Value="0,5"/>
+            </Style>
+            <!-- Estilo para Frame -->
+            <Style x:Key="CardStyle"
+                    TargetType="Frame">
+                <Setter Property="BackgroundColor"
+                        Value="{StaticResource Surface}"/>
+                <Setter Property="CornerRadius"
+                        Value="{StaticResource CornerRadius}"/>
+                <Setter Property="Padding"
+                        Value="{StaticResource StandardPadding}"/>
+                <Setter Property="Margin"
+                        Value="0,10"/>
+                <Setter Property="HasShadow"
+                        Value="True"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

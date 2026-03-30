@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Practica09_GenesisMatos.MainPage"
+             xmlns:vm="clr-namespace:Practica09_GenesisMatos.ViewModels"
+             Title="Agenda de Contactos">
+
+<ContentPage.BindingContext>
+    <vm:ContactsViewModel/>
+</ContentPage.BindingContext>
+
+    <Grid Padding="15"
+            RowDefinitions="Auto,*"
+            RowSpacing="15">
+        <!-- Formulario -->
+        <Frame Grid.Row="0"
+                BackgroundColor="#F5F5F5"
+                Padding="15">
+            <StackLayout Spacing="10">
+                <Label Text="Agregar / Editar Contacto"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Entry Placeholder="Nombre *"
+                       Text="{Binding Name, Mode=TwoWay}"
+                       FontSize="16"/>
+                <Entry Placeholder="Teléfono *"
+                       Text="{Binding Phone, Mode=TwoWay}"
+                       Keyboard="Telephone"
+                       FontSize="16"/>
+                <Entry Placeholder="Email"
+                       Text="{Binding Email, Mode=TwoWay}"
+                       Keyboard="Email"
+                       FontSize="16"/>
+                <Entry Placeholder="Dirección"
+                       Text="{Binding Address, Mode=TwoWay}"
+                       FontSize="16"/>
+                <Grid ColumnDefinitions="*,*,*"
+                        ColumnSpacing="10">
+                    <Button Grid.Column="0"
+                            Text=" Guardar"
+                            Command="{Binding SaveCommand}"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"/>
+
+                    <Button Grid.Column="1"
+                            Text=" Eliminar"
+                            Command="{Binding DeleteCommand}"
+                            BackgroundColor="#F44336"
+                            TextColor="White"/>
+                    <Button Grid.Column="2"
+                            Text=" Limpiar"
+                            Command="{Binding ClearCommand}"
+                            BackgroundColor="#9E9E9E"
+                            TextColor="White"/>
+                </Grid>
+            </StackLayout>
+        </Frame>
+        <!-- Lista de contactos -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Contacts}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedContact}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15"
+                            Margin="0,5"
+                            CornerRadius="10">
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                                RowSpacing="5">
+                            <Label Grid.Row="0"
+                                   Text="{Binding Name}"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="#2196F3"/>
+                            <Label Grid.Row="1"
+                                   Text="{Binding Phone, StringFormat=' {0}'}"
+                                   FontSize="14"/>
+                            <Label Grid.Row="2"
+                                   Text="{Binding Email, StringFormat=' {0}'}"
+                                   FontSize="14"
+                                   TextColor="Gray"
+                                   IsVisible="{Binding Email, Converter={StaticResource StringToBoolean}}"/>
+                            <Label Grid.Row="3"
+                                    Text="{Binding Address, StringFormat=' {0}'}"
+                                    FontSize="12"
+                                    TextColor="Gray"
+                                    IsVisible="{Binding Address, Converter={StaticResource StringToBoolean}}"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <StackLayout Padding="30"
+                        Spacing="10">
+                    <Label Text=" "
+                            FontSize="48"
+                            HorizontalOptions="Center"/>
+                    <Label Text="No hay contactos guardados"
+                           FontSize="16"
+                           HorizontalOptions="Center"
+                           TextColor="Gray"/>
+                </StackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
